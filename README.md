@@ -107,10 +107,6 @@ uv pip install --python .venv/Scripts/python.exe -r server/requirements-performa
 .venv/Scripts/python.exe scripts/benchmark_scale.py --days 150 --concurrency 1 8 32 --skip-bootstrap --ui-views --output artifacts/performance/ui-check
 ```
 
-先完成上面的演示种子生成。默认数据和结果写入 `artifacts/performance`；重复运行需用 `--output` 指定新目录，预留至少 4 GiB 磁盘空间。
-
-项目简历介绍、技术亮点及面试说明见 [RESUME.md](docs/RESUME.md)。性能数字来自模拟数据与单机短时测试，没有声明生产容量或已部署分布式组件。
-
 ## 目录
 
 ```text
@@ -123,6 +119,3 @@ public/              HTML 入口及原创 SVG 图标
 patches/             第三方依赖兼容修补
 ```
 
-## GitHub 上传
-
-从本项目目录初始化一个新仓库，先运行发布检查，再提交源码。也可直接解压 `CloudScope-github.zip` 后上传其内容。不要上传父目录或本机运行目录。CI 工作流会验证后端、前端算法、发布边界和前端构建；不需要 AI 密钥。
