@@ -1,0 +1,79 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）—— 全站唯一的颜色 / 间距 / 字号 / 发光来源
+   任何组件不得再写死十六进制色值，一律引用变量
+   ========================================================================== */
+.workorder-surface, .order-overlay {
+  /* -------------------- 底色 -------------------- */
+  --bg-base: #141e3d;        /* 深海军蓝：页面底色 */
+  --bg-deep: #0b1428;        /* 更深一层：页脚 / 地图底 */
+  --bg-panel: #1a274a;       /* 面板主体 */
+  --bg-panel-soft: #16223f;  /* 面板内嵌区块 */
+  --bg-elevated: rgba(13, 24, 46, 0.94); /* 浮层 / 弹窗 */
+  --bg-header: rgba(13, 25, 48, 0.88);
+
+  /* -------------------- 描边 -------------------- */
+  --line-base: rgba(36, 54, 94, 0.9);
+  --line-cyan: rgba(0, 191, 255, 0.3);
+  --line-cyan-strong: rgba(0, 191, 255, 0.62);
+  --line-blue: rgba(66, 133, 244, 0.34);
+
+  /* -------------------- 主色 -------------------- */
+  --c-blue: #4285f4;
+  --c-blue-soft: #6ba6ff;
+  --c-blue-deep: #1b4fd8;
+  --c-cyan: #00f7ff;
+  --c-cyan-deep: #00bfff;
+
+  /* -------------------- 语义色 -------------------- */
+  --c-ok: #2ee6a8;
+  --c-warn: #fbbf24;
+  --c-danger: #ff6b81;
+  --c-info: #38bdf8;
+
+  /* -------------------- 文本 -------------------- */
+  --t-1: #eaf4ff;
+  --t-2: #a9bedb;
+  --t-3: #6d86ad;
+
+  /* -------------------- 发光 -------------------- */
+  --glow-cyan: 0 0 12px rgba(0, 191, 255, 0.45);
+  --glow-cyan-soft: 0 0 24px rgba(0, 191, 255, 0.18);
+  --glow-blue: 0 0 18px rgba(66, 133, 244, 0.4);
+  --glow-text: 0 0 8px rgba(0, 247, 255, 0.5);
+  --glow-danger: 0 0 12px rgba(255, 107, 129, 0.45);
+
+  /* -------------------- 间距 -------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* -------------------- 字号 -------------------- */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  /* -------------------- 圆角 / 层级 -------------------- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --z-bg: 0;
+  --z-panel: 10;
+  --z-header: 100;
+  --z-modal: 1000;
+
+  /* -------------------- 结构尺寸 -------------------- */
+  --header-h: 72px;
+  --page-gap: 12px;
+
+  /* -------------------- 字体 -------------------- */
+  --font-ui: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', system-ui, sans-serif;
+  --font-num: 'DIN Alternate', 'Bahnschrift', 'Segoe UI', 'Roboto Mono', monospace;
+}
+
+.order-overlay{font-family:var(--font-ui)} .order-overlay *{box-sizing:border-box} .order-overlay ol{list-style:none;padding:0} .workorder-surface .num{font-variant-numeric:tabular-nums;font-family:var(--font-num)} .order-overlay .muted{color:var(--t-2)}

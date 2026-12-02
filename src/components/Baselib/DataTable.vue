@@ -1,0 +1,11 @@
+<template><div class="base-table-scroll"><table class="base-record-table"><colgroup><col style="width:46px"><col v-for="[key] in columns" :key="key" :style="{width: widths[key] || '110px'}"><col style="width:255px"></colgroup><thead><tr><th><input type="checkbox" aria-label="全选当前页" :checked="allChecked" :indeterminate="selected.length>0&&!allChecked" :disabled="!rows.length" @change="$emit('select-all',$event.target.checked)"></th><th v-for="[key,label] in columns" :key="key">{{ label }}</th><th class="base-row-ops">操作</th></tr></thead><tbody><tr v-for="row in rows" :key="row.id"><td><input type="checkbox" :checked="selected.includes(row.id)" :aria-label="`选择 ${row.serviceId}`" @change="$emit('select',row.id,$event.target.checked)"></td><td v-for="[key] in columns" :key="key" :title="display(row,key)"><span v-if="key==='checkStatus'||key==='originalNode'||key==='verifiedNode'" :class="['base-tag',key==='checkStatus'?(row[key]==='已校核'?'ok':row[key]==='校核异常'?'danger':'warn'):row[key]==='UNKNOWN'?'muted':'blue']">{{ display(row,key) }}</span><span v-else :class="{ 'base-id':key==='serviceId' }">{{ display(row,key) }}</span></td><td class="base-row-ops"><button v-for="[action,label] in actions" :key="action" @click="$emit(action,row)">{{ label }}</button></td></tr><tr v-if="!rows.length"><td :colspan="columns.length+2" class="base-empty">暂无符合条件的记录，请调整查询条件或导入数据。</td></tr></tbody></table></div></template>
+<script setup>
+import {computed} from 'vue'
+import {useAuthStore} from '@/stores/auth'
+import {fields,nodeLabel} from './node/model'
+const props=defineProps({rows:Array,selected:Array});defineEmits(['select','select-all','view','edit','check','history'])
+const columns=fields.slice(0,10), widths={serviceId:'155px',serviceName:'120px',region:'110px',clusterName:'200px',placementMode:'110px',originalNode:'120px',verifiedNode:'120px',source:'150px',checkStatus:'110px',updatedAt:'180px'}
+const auth=useAuthStore(),actions=computed(()=>[['view','查看'],['edit','编辑'],['check','校核'],['history','历史记录']].filter(([a])=>!['edit','check'].includes(a)||auth.can('data:edit')))
+const allChecked=computed(()=>props.rows.length>0&&props.rows.every(r=>props.selected.includes(r.id)))
+const display=(row,key)=>key==='originalNode'||key==='verifiedNode'?nodeLabel(row[key]):String(row[key]||'—')
+</script>

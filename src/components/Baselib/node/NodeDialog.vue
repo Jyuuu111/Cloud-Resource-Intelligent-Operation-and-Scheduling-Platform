@@ -1,0 +1,8 @@
+<template><Teleport to="body"><div class="base-node-mask"><section ref="dialog" class="base-node-dialog" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1" :style="{maxWidth:width}"><header><h3>{{ title }}</h3><button type="button" aria-label="关闭弹窗" @click="$emit('close')">×</button></header><div class="base-node-dialog-body"><slot /></div><footer v-if="$slots.footer"><slot name="footer" /></footer></section></div></Teleport></template>
+<script setup>
+import {ref,onMounted,onBeforeUnmount} from 'vue'
+defineProps({title:String,width:{type:String,default:'820px'}})
+const emit=defineEmits(['close']);const dialog=ref(null);let previous,overflow
+function keydown(event){if(event.key==='Escape'){event.stopPropagation();emit('close')}if(event.key==='Tab'){const nodes=[...dialog.value.querySelectorAll('button,input,select,textarea,a[href]')].filter(n=>!n.disabled&&!n.closest('fieldset:disabled')&&n.getClientRects().length);const first=nodes[0],last=nodes.at(-1);if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialog.value||!dialog.value.contains(document.activeElement))){event.preventDefault();last?.focus()}else if(!event.shiftKey&&(document.activeElement===last||!dialog.value.contains(document.activeElement))){event.preventDefault();first?.focus()}}}
+onMounted(()=>{previous=document.activeElement;overflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.value.focus();window.addEventListener('keydown',keydown)});onBeforeUnmount(()=>{window.removeEventListener('keydown',keydown);document.body.style.overflow=overflow;previous?.focus({preventScroll:true})})
+</script>

@@ -1,0 +1,167 @@
+/* 全局重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 确保页面占满全屏 */
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; /* 防止横向滚动 */
+}
+
+/* 1. 科技感深色背景 */
+/* 修改后的科技感深色背景 */
+body {
+  background-color: #141e3d;
+  /* 调整网格透明度 */
+  --grid-opacity: 0.1;
+  
+  /* 减少网格密度并调整颜色与背景搭配 */
+  background-image: 
+    linear-gradient(rgba(36, 54, 94, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 54, 94, 0.3) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(66, 133, 244, 0.05), transparent 70%);
+  
+  background-size: 
+    50px 50px, 
+    50px 50px,
+    100% 100%;
+  
+  background-attachment: fixed;
+  transform: translateZ(0);
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* 3. 动态效果2：数据流效果 */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.7), transparent);
+  pointer-events: none;
+  animation: dataStream 8s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.5);
+}
+
+/* 4. 增强科技感粒子效果 */
+.particle {
+  position: absolute;
+  background-color: rgba(66, 133, 244, 0.8); /* 提高透明度 */
+  border-radius: 30%;
+  pointer-events: none;
+  /* 添加发光效果 */
+  box-shadow: 0 0 5px rgba(66, 133, 244, 0.8), 
+              0 0 10px rgba(66, 133, 244, 0.5),
+              0 0 15px rgba(66, 133, 244, 0.3);
+}
+
+/* 添加不同颜色的粒子 */
+.particle.blue {
+  background-color: rgba(66, 133, 244, 0.8);
+  box-shadow: 0 0 5px rgba(66, 133, 244, 0.8), 
+              0 0 10px rgba(66, 133, 244, 0.5),
+              0 0 15px rgba(66, 133, 244, 0.3);
+}
+
+.particle.cyan {
+  background-color: rgba(0, 191, 255, 0.7);
+  box-shadow: 0 0 5px rgba(0, 191, 255, 0.8), 
+              0 0 10px rgba(0, 191, 255, 0.5),
+              0 0 15px rgba(0, 191, 255, 0.3);
+}
+
+/* 5. 增强连部署效果 */
+.connection {
+  position: absolute;
+  background: linear-gradient(to right, transparent, rgba(66, 133, 244, 0.5), transparent);
+  height: 1px;
+  pointer-events: none;
+  transform-origin: left center;
+  /* 添加发光效果 */
+  box-shadow: 0 0 3px rgba(66, 133, 244, 0.5);
+}
+
+/* 定义「科技感呼吸动画」 */
+@keyframes techBreath {
+  0%, 100% {
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(30px);
+  }
+}
+
+/* 定义「数据流动画」 */
+@keyframes dataStream {
+  0% {
+    left: -100%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    left: 200%;
+    opacity: 0;
+  }
+}
+
+/* 定义「网格流动动画」 */
+@keyframes gridFlow {
+  0% {
+    background-position: 0 0, 0 0, 50% 50%;
+  }
+  100% {
+    background-position: 30px 30px, 30px 30px, 50% 50%;
+  }
+}
+
+/* 给body添加网格流动动画 */
+body {
+  animation: gridFlow 20s linear infinite;
+}
+
+/* 增强粒子动画 */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(20px, -15px) scale(1.2); /* 增大缩放 */
+    opacity: 0.9; /* 提高不透明度 */
+  }
+  50% {
+    transform: translate(40px, 10px) scale(0.8);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(20px, 25px) scale(1.1); /* 增大缩放 */
+    opacity: 0.7;
+  }
+}
+
+/* 增强连部署动画 */
+@keyframes connectionPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scaleX(0.1);
+  }
+  50% {
+    opacity: 0.6; /* 提高不透明度 */
+    transform: scaleX(1);
+  }
+}

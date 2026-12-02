@@ -1,0 +1,468 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.45.3",
+    "logicalCpus": 28,
+    "totalMemoryGiB": 127.79,
+    "platform": "win32"
+  },
+  "limitations": [
+    "Single-machine loopback, client and server share CPU/OS cache.",
+    "Different response contracts: bootstrap returns six pages; v2 returns requested page/window. Not a like-for-like speedup.",
+    "Closed-loop throughput is not an open-loop saturation or production capacity claim.",
+    "AI external calls and production database migration are not load-tested."
+  ],
+  "cases": [
+    {
+      "case": "days-150",
+      "manifest": {
+        "counts": {
+          "metadata": 15,
+          "centers": 4,
+          "pools": 8,
+          "clusters": 24,
+          "services": 360,
+          "service_samples": 5184000,
+          "cluster_samples": 345600,
+          "pool_samples": 115200,
+          "service_profiles": 360,
+          "monthly_features": 4320,
+          "seasonal_profiles": 34560,
+          "node_history": 121,
+          "profile_history": 129,
+          "alarms": 24,
+          "workers": 8,
+          "work_orders": 72,
+          "work_order_history": 236,
+          "attachments": 12,
+          "forecast_backtests": 1152,
+          "node_candidates": 27,
+          "quality_cases": 8
+        },
+        "databaseBytes": 1196265472,
+        "serviceCount": 360
+      },
+      "days": 150,
+      "server": {
+        "threads": 16,
+        "workers": 1,
+        "journalMode": "WAL"
+      },
+      "firstRequests": [
+        {
+          "endpoint": "ui-dashboard",
+          "firstRequestMs": 45.401,
+          "bytes": 390608,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "ui-baselib",
+          "firstRequestMs": 12.484,
+          "bytes": 34964,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "ui-profile",
+          "firstRequestMs": 135.16,
+          "bytes": 88211,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "ui-balance",
+          "firstRequestMs": 32.194,
+          "bytes": 349221,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "ui-dynamic",
+          "firstRequestMs": 45.567,
+          "bytes": 58099,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "ui-workorder",
+          "firstRequestMs": 14.419,
+          "bytes": 42150,
+          "note": "first call, not OS-cache-cold"
+        }
+      ],
+      "http": [
+        {
+          "endpoint": "ui-dashboard",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.954,
+          "successRps": 100.675,
+          "p50Ms": 4.692,
+          "p95Ms": 15.23,
+          "p99Ms": 17.402,
+          "maxMs": 19.261,
+          "meanResponseBytes": 390608,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-dashboard",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.542,
+          "successRps": 177.007,
+          "p50Ms": 34.994,
+          "p95Ms": 54.719,
+          "p99Ms": 59.544,
+          "maxMs": 69.659,
+          "meanResponseBytes": 390608,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-dashboard",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.674,
+          "successRps": 142.411,
+          "p50Ms": 167.046,
+          "p95Ms": 307.76,
+          "p99Ms": 333.582,
+          "maxMs": 371.316,
+          "meanResponseBytes": 390608,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-baselib",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.446,
+          "successRps": 215.15,
+          "p50Ms": 3.781,
+          "p95Ms": 5.472,
+          "p99Ms": 14.402,
+          "maxMs": 14.638,
+          "meanResponseBytes": 34964,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-baselib",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.248,
+          "successRps": 387.116,
+          "p50Ms": 18.963,
+          "p95Ms": 29.067,
+          "p99Ms": 33.961,
+          "maxMs": 34.72,
+          "meanResponseBytes": 34964,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-baselib",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.285,
+          "successRps": 336.774,
+          "p50Ms": 89.004,
+          "p95Ms": 109.389,
+          "p99Ms": 110.972,
+          "maxMs": 113.477,
+          "meanResponseBytes": 34964,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-profile",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.598,
+          "successRps": 160.431,
+          "p50Ms": 4.158,
+          "p95Ms": 14.177,
+          "p99Ms": 17.181,
+          "maxMs": 52.195,
+          "meanResponseBytes": 88211,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-profile",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.248,
+          "successRps": 387.662,
+          "p50Ms": 18.233,
+          "p95Ms": 28.283,
+          "p99Ms": 30.491,
+          "maxMs": 38.35,
+          "meanResponseBytes": 88211,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-profile",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.272,
+          "successRps": 352.902,
+          "p50Ms": 72.736,
+          "p95Ms": 102.432,
+          "p99Ms": 107.878,
+          "maxMs": 109.985,
+          "meanResponseBytes": 88211,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-balance",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 1.019,
+          "successRps": 94.207,
+          "p50Ms": 5.335,
+          "p95Ms": 16.097,
+          "p99Ms": 17.253,
+          "maxMs": 18.949,
+          "meanResponseBytes": 349221,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-balance",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.523,
+          "successRps": 183.693,
+          "p50Ms": 34.399,
+          "p95Ms": 55.626,
+          "p99Ms": 64.111,
+          "maxMs": 76.594,
+          "meanResponseBytes": 349221,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-balance",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.573,
+          "successRps": 167.624,
+          "p50Ms": 149.005,
+          "p95Ms": 273.593,
+          "p99Ms": 312.207,
+          "maxMs": 368.833,
+          "meanResponseBytes": 349221,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-dynamic",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.473,
+          "successRps": 203.072,
+          "p50Ms": 3.531,
+          "p95Ms": 7.077,
+          "p99Ms": 13.288,
+          "maxMs": 17.226,
+          "meanResponseBytes": 58099,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-dynamic",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.252,
+          "successRps": 381.199,
+          "p50Ms": 19.223,
+          "p95Ms": 27.324,
+          "p99Ms": 38.578,
+          "maxMs": 38.714,
+          "meanResponseBytes": 58099,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-dynamic",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.265,
+          "successRps": 361.585,
+          "p50Ms": 79.337,
+          "p95Ms": 93.68,
+          "p99Ms": 99.898,
+          "maxMs": 101.196,
+          "meanResponseBytes": 58099,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-workorder",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.472,
+          "successRps": 203.598,
+          "p50Ms": 4.075,
+          "p95Ms": 5.234,
+          "p99Ms": 13.97,
+          "maxMs": 17.615,
+          "meanResponseBytes": 42150,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-workorder",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.237,
+          "successRps": 404.945,
+          "p50Ms": 18.369,
+          "p95Ms": 26.704,
+          "p99Ms": 31.071,
+          "maxMs": 32.366,
+          "meanResponseBytes": 42150,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "ui-workorder",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.261,
+          "successRps": 367.593,
+          "p50Ms": 81.963,
+          "p95Ms": 92.698,
+          "p99Ms": 95.865,
+          "maxMs": 97.937,
+          "meanResponseBytes": 42150,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        }
+      ],
+      "serverPeakRssMiB": 85.77,
+      "serverCpuSeconds": 11.438,
+      "wallSeconds": 8.663,
+      "sqlWindow": {
+        "measurements": {
+          "unbounded": {
+            "p50Ms": 55.399,
+            "p95Ms": 59.871,
+            "queryRows": 3600,
+            "repetitions": 5
+          },
+          "windowed": {
+            "p50Ms": 0.063,
+            "p95Ms": 0.135,
+            "queryRows": 24,
+            "repetitions": 5
+          }
+        },
+        "sameWindowValues": true,
+        "plans": {
+          "unbounded": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "windowed": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=? AND time>? AND time<?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      },
+      "mixedWorkorderProbe": null,
+      "serverStartupSeconds": 26.399,
+      "uiViews": true
+    }
+  ]
+}

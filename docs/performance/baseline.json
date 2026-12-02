@@ -1,0 +1,794 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.45.3",
+    "logicalCpus": 28,
+    "totalMemoryGiB": 127.79,
+    "platform": "win32"
+  },
+  "limitations": [
+    "Single-machine loopback, client and server share CPU/OS cache.",
+    "Different response contracts: bootstrap returns six pages; v2 returns requested page/window. Not a like-for-like speedup.",
+    "Closed-loop throughput is not an open-loop saturation or production capacity claim.",
+    "AI external calls and production database migration are not load-tested."
+  ],
+  "cases": [
+    {
+      "case": "days-14",
+      "manifest": {
+        "counts": {
+          "metadata": 15,
+          "centers": 4,
+          "pools": 8,
+          "clusters": 24,
+          "services": 360,
+          "service_samples": 483840,
+          "cluster_samples": 32256,
+          "pool_samples": 10752,
+          "service_profiles": 360,
+          "monthly_features": 4320,
+          "seasonal_profiles": 34560,
+          "node_history": 121,
+          "profile_history": 129,
+          "alarms": 24,
+          "workers": 8,
+          "work_orders": 72,
+          "work_order_history": 236,
+          "attachments": 12,
+          "forecast_backtests": 1152,
+          "node_candidates": 27,
+          "quality_cases": 8
+        },
+        "databaseBytes": 117096448,
+        "serviceCount": 360
+      },
+      "days": 14,
+      "server": {
+        "threads": 16,
+        "workers": 1,
+        "journalMode": "WAL"
+      },
+      "firstRequests": [
+        {
+          "endpoint": "bootstrap",
+          "firstRequestMs": 949.688,
+          "bytes": 5717975,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "services",
+          "firstRequestMs": 8.335,
+          "bytes": 18630,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "telemetry",
+          "firstRequestMs": 6.957,
+          "bytes": 3330,
+          "note": "first call, not OS-cache-cold"
+        }
+      ],
+      "http": [
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 1,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 9.272,
+          "successRps": 1.726,
+          "p50Ms": 519.973,
+          "p95Ms": 642.852,
+          "p99Ms": 692.685,
+          "maxMs": 705.144,
+          "meanResponseBytes": 5717975,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 8,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 7.404,
+          "successRps": 2.161,
+          "p50Ms": 3512.752,
+          "p95Ms": 3733.945,
+          "p99Ms": 3763.373,
+          "maxMs": 3770.73,
+          "meanResponseBytes": 5717975,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 32,
+          "requests": 32,
+          "success": 32,
+          "errors": 0,
+          "statuses": {
+            "200": 32
+          },
+          "seconds": 14.987,
+          "successRps": 2.135,
+          "p50Ms": 11467.503,
+          "p95Ms": 14829.558,
+          "p99Ms": 14905.445,
+          "maxMs": 14925.849,
+          "meanResponseBytes": 5717975,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.598,
+          "successRps": 160.517,
+          "p50Ms": 4.911,
+          "p95Ms": 12.667,
+          "p99Ms": 16.494,
+          "maxMs": 24.545,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.545,
+          "successRps": 176.011,
+          "p50Ms": 42.397,
+          "p95Ms": 64.888,
+          "p99Ms": 71.377,
+          "maxMs": 71.403,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.618,
+          "successRps": 155.324,
+          "p50Ms": 193.679,
+          "p95Ms": 229.346,
+          "p99Ms": 234.166,
+          "maxMs": 239.038,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.665,
+          "successRps": 144.279,
+          "p50Ms": 4.786,
+          "p95Ms": 13.862,
+          "p99Ms": 31.716,
+          "maxMs": 131.614,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.343,
+          "successRps": 279.945,
+          "p50Ms": 28.016,
+          "p95Ms": 33.814,
+          "p99Ms": 35.476,
+          "maxMs": 35.645,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.485,
+          "successRps": 197.938,
+          "p50Ms": 154.577,
+          "p95Ms": 181.608,
+          "p99Ms": 186.982,
+          "maxMs": 188.045,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        }
+      ],
+      "serverPeakRssMiB": 504.36,
+      "serverCpuSeconds": 57.734,
+      "wallSeconds": 35.916,
+      "sqlWindow": {
+        "measurements": {
+          "unbounded": {
+            "p50Ms": 0.674,
+            "p95Ms": 0.931,
+            "queryRows": 336,
+            "repetitions": 5
+          },
+          "windowed": {
+            "p50Ms": 0.065,
+            "p95Ms": 0.092,
+            "queryRows": 24,
+            "repetitions": 5
+          }
+        },
+        "sameWindowValues": true,
+        "plans": {
+          "unbounded": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "windowed": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=? AND time>? AND time<?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      }
+    },
+    {
+      "case": "days-30",
+      "manifest": {
+        "counts": {
+          "metadata": 15,
+          "centers": 4,
+          "pools": 8,
+          "clusters": 24,
+          "services": 360,
+          "service_samples": 1036800,
+          "cluster_samples": 69120,
+          "pool_samples": 23040,
+          "service_profiles": 360,
+          "monthly_features": 4320,
+          "seasonal_profiles": 34560,
+          "node_history": 121,
+          "profile_history": 129,
+          "alarms": 24,
+          "workers": 8,
+          "work_orders": 72,
+          "work_order_history": 236,
+          "attachments": 12,
+          "forecast_backtests": 1152,
+          "node_candidates": 27,
+          "quality_cases": 8
+        },
+        "databaseBytes": 244301824,
+        "serviceCount": 360
+      },
+      "days": 30,
+      "server": {
+        "threads": 16,
+        "workers": 1,
+        "journalMode": "WAL"
+      },
+      "firstRequests": [
+        {
+          "endpoint": "bootstrap",
+          "firstRequestMs": 3170.193,
+          "bytes": 5830679,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "services",
+          "firstRequestMs": 9.565,
+          "bytes": 18630,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "telemetry",
+          "firstRequestMs": 15.346,
+          "bytes": 3330,
+          "note": "first call, not OS-cache-cold"
+        }
+      ],
+      "http": [
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 1,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 6.372,
+          "successRps": 2.511,
+          "p50Ms": 350.542,
+          "p95Ms": 378.289,
+          "p99Ms": 390.196,
+          "maxMs": 393.172,
+          "meanResponseBytes": 5830679,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 8,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 6.831,
+          "successRps": 2.342,
+          "p50Ms": 3076.425,
+          "p95Ms": 4313.112,
+          "p99Ms": 4387.469,
+          "maxMs": 4406.058,
+          "meanResponseBytes": 5830679,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 32,
+          "requests": 32,
+          "success": 32,
+          "errors": 0,
+          "statuses": {
+            "200": 32
+          },
+          "seconds": 16.278,
+          "successRps": 1.966,
+          "p50Ms": 12379.548,
+          "p95Ms": 16124.092,
+          "p99Ms": 16199.868,
+          "maxMs": 16220.706,
+          "meanResponseBytes": 5830679,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.654,
+          "successRps": 146.834,
+          "p50Ms": 5.719,
+          "p95Ms": 12.557,
+          "p99Ms": 19.392,
+          "maxMs": 20.221,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.448,
+          "successRps": 214.496,
+          "p50Ms": 36.564,
+          "p95Ms": 47.626,
+          "p99Ms": 51.293,
+          "maxMs": 51.514,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.631,
+          "successRps": 152.11,
+          "p50Ms": 191.539,
+          "p95Ms": 214.784,
+          "p99Ms": 222.438,
+          "maxMs": 227.09,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.501,
+          "successRps": 191.513,
+          "p50Ms": 4.496,
+          "p95Ms": 8.34,
+          "p99Ms": 16.308,
+          "maxMs": 17.296,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.392,
+          "successRps": 245.094,
+          "p50Ms": 31.516,
+          "p95Ms": 39.455,
+          "p99Ms": 44.143,
+          "maxMs": 46.596,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.581,
+          "successRps": 165.309,
+          "p50Ms": 180.353,
+          "p95Ms": 222.876,
+          "p99Ms": 229.567,
+          "maxMs": 237.798,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        }
+      ],
+      "serverPeakRssMiB": 521.62,
+      "serverCpuSeconds": 61.125,
+      "wallSeconds": 35.905,
+      "sqlWindow": {
+        "measurements": {
+          "unbounded": {
+            "p50Ms": 6.286,
+            "p95Ms": 7.544,
+            "queryRows": 720,
+            "repetitions": 5
+          },
+          "windowed": {
+            "p50Ms": 0.063,
+            "p95Ms": 0.094,
+            "queryRows": 24,
+            "repetitions": 5
+          }
+        },
+        "sameWindowValues": true,
+        "plans": {
+          "unbounded": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "windowed": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=? AND time>? AND time<?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      }
+    },
+    {
+      "case": "days-150",
+      "manifest": {
+        "counts": {
+          "metadata": 15,
+          "centers": 4,
+          "pools": 8,
+          "clusters": 24,
+          "services": 360,
+          "service_samples": 5184000,
+          "cluster_samples": 345600,
+          "pool_samples": 115200,
+          "service_profiles": 360,
+          "monthly_features": 4320,
+          "seasonal_profiles": 34560,
+          "node_history": 121,
+          "profile_history": 129,
+          "alarms": 24,
+          "workers": 8,
+          "work_orders": 72,
+          "work_order_history": 236,
+          "attachments": 12,
+          "forecast_backtests": 1152,
+          "node_candidates": 27,
+          "quality_cases": 8
+        },
+        "databaseBytes": 1196265472,
+        "serviceCount": 360
+      },
+      "days": 150,
+      "server": {
+        "threads": 16,
+        "workers": 1,
+        "journalMode": "WAL"
+      },
+      "firstRequests": [
+        {
+          "endpoint": "bootstrap",
+          "firstRequestMs": 20539.947,
+          "bytes": 6675960,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "services",
+          "firstRequestMs": 6.797,
+          "bytes": 18630,
+          "note": "first call, not OS-cache-cold"
+        },
+        {
+          "endpoint": "telemetry",
+          "firstRequestMs": 6.019,
+          "bytes": 3330,
+          "note": "first call, not OS-cache-cold"
+        }
+      ],
+      "http": [
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 1,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 7.025,
+          "successRps": 2.278,
+          "p50Ms": 377.392,
+          "p95Ms": 410.817,
+          "p99Ms": 412.9,
+          "maxMs": 413.42,
+          "meanResponseBytes": 6675960,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 8,
+          "requests": 16,
+          "success": 16,
+          "errors": 0,
+          "statuses": {
+            "200": 16
+          },
+          "seconds": 7.768,
+          "successRps": 2.06,
+          "p50Ms": 3167.747,
+          "p95Ms": 4698.203,
+          "p99Ms": 4771.464,
+          "maxMs": 4789.779,
+          "meanResponseBytes": 6675960,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "bootstrap",
+          "concurrency": 32,
+          "requests": 32,
+          "success": 32,
+          "errors": 0,
+          "statuses": {
+            "200": 32
+          },
+          "seconds": 15.134,
+          "successRps": 2.114,
+          "p50Ms": 11166.361,
+          "p95Ms": 14982.421,
+          "p99Ms": 15058.737,
+          "maxMs": 15078.653,
+          "meanResponseBytes": 6675960,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.513,
+          "successRps": 187.166,
+          "p50Ms": 4.731,
+          "p95Ms": 7.684,
+          "p99Ms": 14.865,
+          "maxMs": 15.383,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.444,
+          "successRps": 216.117,
+          "p50Ms": 36.564,
+          "p95Ms": 46.662,
+          "p99Ms": 52.339,
+          "maxMs": 52.649,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "services",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.586,
+          "successRps": 163.896,
+          "p50Ms": 169.088,
+          "p95Ms": 190.39,
+          "p99Ms": 197.448,
+          "maxMs": 230.463,
+          "meanResponseBytes": 18630,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 1,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.444,
+          "successRps": 216.196,
+          "p50Ms": 4.174,
+          "p95Ms": 5.089,
+          "p99Ms": 12.759,
+          "maxMs": 13.686,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 8,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.324,
+          "successRps": 296.244,
+          "p50Ms": 26.537,
+          "p95Ms": 31.156,
+          "p99Ms": 32.937,
+          "maxMs": 33.269,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        },
+        {
+          "endpoint": "telemetry",
+          "concurrency": 32,
+          "requests": 96,
+          "success": 96,
+          "errors": 0,
+          "statuses": {
+            "200": 96
+          },
+          "seconds": 0.486,
+          "successRps": 197.469,
+          "p50Ms": 158.47,
+          "p95Ms": 181.928,
+          "p99Ms": 187.683,
+          "maxMs": 194.476,
+          "meanResponseBytes": 3601,
+          "latencyIncludesErrors": true,
+          "loadModel": "closed-loop, fixed worker count, no browser/proxy"
+        }
+      ],
+      "serverPeakRssMiB": 500.06,
+      "serverCpuSeconds": 76.859,
+      "wallSeconds": 53.3,
+      "sqlWindow": {
+        "measurements": {
+          "unbounded": {
+            "p50Ms": 50.37,
+            "p95Ms": 65.963,
+            "queryRows": 3600,
+            "repetitions": 5
+          },
+          "windowed": {
+            "p50Ms": 0.079,
+            "p95Ms": 0.141,
+            "queryRows": 24,
+            "repetitions": 5
+          }
+        },
+        "sameWindowValues": true,
+        "plans": {
+          "unbounded": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ],
+          "windowed": [
+            "SEARCH service_samples USING INDEX sqlite_autoindex_service_samples_1 (service_id=? AND time>? AND time<?)",
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        }
+      }
+    }
+  ]
+}

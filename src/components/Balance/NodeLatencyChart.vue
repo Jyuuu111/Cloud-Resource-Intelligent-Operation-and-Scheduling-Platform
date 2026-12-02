@@ -1,0 +1,1 @@
+<template><AnalysisChart :option="option" /></template><script setup>import {computed} from 'vue';import AnalysisChart from './analysis/AnalysisChart.vue';import {trendOption} from './analysis/chartOptions';const props=defineProps({samples:Array,metric:String});const option=computed(()=>trendOption(props.samples,props.metric))</script>

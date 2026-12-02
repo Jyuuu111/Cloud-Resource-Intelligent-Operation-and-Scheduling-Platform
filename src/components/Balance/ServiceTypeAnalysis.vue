@@ -1,0 +1,1 @@
+<template><AnalysisChart :option="option" /></template><script setup>import {computed} from 'vue';import AnalysisChart from './analysis/AnalysisChart.vue';import {categoryOption} from './analysis/chartOptions';const props=defineProps({rows:Array});const option=computed(()=>categoryOption(props.rows))</script>

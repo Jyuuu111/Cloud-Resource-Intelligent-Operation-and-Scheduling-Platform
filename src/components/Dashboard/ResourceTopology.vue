@@ -1,0 +1,36 @@
+<template>
+ <section class="resource-topology" aria-label="虚构资源园区拓扑">
+  <header class="campus-header"><div><small>RESOURCE CAMPUS / DEMO</small><h3>星云资源园区 <span>分区运行总览</span></h3></div><button class="campus-open" @click="nav.region('星云资源园区')">全部集群 ↗</button></header>
+  <div class="campus-summary"><div><span class="campus-dot"></span><b>{{total}}</b><span>个授权集群</span></div><div class="topology-legend"><span v-for="risk in risks" :key="risk.key"><i :style="{background:risk.color}"></i>{{risk.label}} <b :style="{color:risk.color}">{{totals[risk.key]}}</b></span></div></div>
+  <div v-if="zones.length" class="topology-zones">
+   <article v-for="(zone,index) in zones" :key="zone.name" class="zone-card">
+    <div class="zone-heading"><div><span class="zone-index">{{String(index+1).padStart(2,'0')}}</span><h4>{{zone.name}}</h4></div><span class="zone-total">{{zone.total}} 个集群</span></div>
+    <div class="zone-bar" :aria-label="`${zone.name}风险分布`"><span v-for="risk in risks" :key="risk.key" :style="{width:`${zone.total?zone[risk.key]/zone.total*100:0}%`,background:risk.color}"></span></div>
+    <div class="zone-buttons"><button v-for="risk in risks" :key="risk.key" :style="{'--risk':risk.color}" :aria-label="`${zone.name}${risk.label}${zone[risk.key]}个集群，查看明细`" @click="open(zone.name,risk.key)"><span>{{risk.label}}</span><strong>{{zone[risk.key]}}<small> 个</small></strong><i aria-hidden="true">↗</i></button></div>
+    <div class="zone-foot"><span><i></i>三节点资源监测</span><button @click="open(zone.name,zone.high?'high':zone.medium?'medium':'low')">{{zone.high?'优先查看高风险':'查看分区明细'}} →</button></div>
+   </article>
+  </div>
+  <p v-else class="topology-empty">当前授权范围内暂无集群</p>
+  <footer class="campus-foot"><span>按原始 96 点与生效规则分级</span><span>虚构园区 · 合成数据</span></footer>
+ </section>
+</template>
+<script setup>
+import {computed} from 'vue'
+import {backend} from '@/services/platform'
+import {useOverviewNavigation} from '@/composables/useOverviewNavigation'
+import {summarizeZoneRisk} from './riskMap'
+const emit=defineEmits(['zone-click']),nav=useOverviewNavigation()
+const risks=[{key:'low',field:'lowRisk',label:'低风险',color:'#38d9ac'},{key:'medium',field:'mediumRisk',label:'中风险',color:'#f5c56b'},{key:'high',field:'highRisk',label:'高风险',color:'#ff6b87'}]
+const zones=computed(()=>summarizeZoneRisk(backend.pages.balance?.records||[]).map(row=>({name:row.zone,total:row.total,...Object.fromEntries(risks.map(r=>[r.key,row[r.field]]))})))
+const total=computed(()=>zones.value.reduce((sum,z)=>sum+z.total,0)),totals=computed(()=>Object.fromEntries(risks.map(r=>[r.key,zones.value.reduce((sum,z)=>sum+z[r.key],0)])))
+function open(name,riskLevel){emit('zone-click',{campus:{name:'星云资源园区'},zone:{name},riskLevel})}
+</script>
+<style scoped>
+.resource-topology{width:100%;height:100%;min-height:370px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:18px;box-sizing:border-box;color:#c7dfef;border:1px solid #35739280;border-radius:12px;background:radial-gradient(ellipse at 0 0,#15556a35,transparent 65%),linear-gradient(140deg,#112c45f5,#101f36f5);box-shadow:inset 0 1px #80dbf01a,0 10px 30px #030d1a30}
+button{font:inherit;cursor:pointer}.campus-header{display:flex;justify-content:space-between;align-items:center;gap:12px}.campus-header small{color:#6c9bb4;font:9px monospace;letter-spacing:2px}.campus-header h3{margin:5px 0 0;font-size:18px;font-weight:600;color:#e1f3ff}.campus-header h3 span{margin-left:8px;color:#789fb9;font-size:11px;font-weight:400}.campus-open{flex-shrink:0;border:1px solid #3d839d;border-radius:6px;padding:7px 10px;background:#1a4f672e;color:#92dceb;font-size:11px}
+.campus-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #729abc20;border-bottom:1px solid #729abc20;font-size:11px;color:#84a8c0}.campus-summary>div:first-child{display:flex;gap:7px;align-items:center}.campus-summary b{font-size:17px;font-weight:600;color:#d9f3ff;font-variant-numeric:tabular-nums}.campus-dot{width:6px;height:6px;border-radius:50%;background:#66c9df;box-shadow:0 0 8px #66c9df60}.topology-legend{display:flex;gap:12px;flex-wrap:wrap}.topology-legend>span{display:flex;align-items:center;gap:5px;white-space:nowrap}.topology-legend i{width:5px;height:5px;border-radius:50%}.topology-legend b{font-size:13px}
+.topology-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(145px,1fr));gap:12px;flex:1;min-height:0}.zone-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0;padding:15px;box-sizing:border-box;border:1px solid #4286a04d;border-radius:9px;background:linear-gradient(130deg,#19435d6b,#11273d80);position:relative;transition:border-color .2s,background .2s}.zone-card:before{content:'';position:absolute;left:-1px;top:18px;height:20px;width:2px;background:#6bd9e5;box-shadow:0 0 7px #6bd9e550}.zone-card:hover{border-color:#55a1b88a;background:#19405990}.zone-heading,.zone-heading>div{display:flex;align-items:center;gap:9px;justify-content:space-between}.zone-heading h4{font-size:14px;font-weight:600;margin:0;color:#cbe9f5}.zone-index{font:11px monospace;color:#6397ad}.zone-total{font-size:10px;color:#8eacbf;white-space:nowrap}.zone-bar{height:3px;display:flex;gap:3px;overflow:hidden;border-radius:3px;flex-shrink:0}.zone-bar span{height:100%;opacity:.8;border-radius:2px}.zone-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.zone-buttons button{min-width:0;position:relative;border:1px solid color-mix(in srgb,var(--risk) 24%,transparent);border-radius:6px;padding:10px 7px;background:#081c303d;text-align:left;color:var(--risk);transition:background .2s,border-color .2s}.zone-buttons button:hover{background:color-mix(in srgb,var(--risk) 10%,#10243c);border-color:var(--risk)}.zone-buttons button>span{font-size:10px;display:block;white-space:nowrap;opacity:.9}.zone-buttons strong{display:block;margin-top:6px;font:600 25px/1.1 'Segoe UI',sans-serif;letter-spacing:-1px}.zone-buttons strong small{font:9px 'Microsoft YaHei',sans-serif;letter-spacing:0;opacity:.65}.zone-buttons i{position:absolute;right:6px;top:8px;font:11px sans-serif;opacity:.5}.zone-foot{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#7195ad;font-size:9px}.zone-foot>span{display:flex;align-items:center;gap:5px}.zone-foot i{width:4px;height:4px;background:#658da7;border-radius:50%}.zone-foot button{padding:0;border:0;background:none;color:#9bbdce;font-size:10px;white-space:nowrap}.campus-foot{display:flex;justify-content:space-between;gap:8px;color:#678ba3;font-size:9px}.topology-empty{margin:auto;color:#7fa5bc}.resource-topology button:focus-visible{outline:2px solid #79ddeb;outline-offset:3px}
+@media(max-width:1400px){.resource-topology{padding:12px;gap:10px}.campus-header h3 span{display:none}.zone-card{padding:12px;gap:10px}.zone-heading h4{font-size:12px}.zone-total{font-size:9px}.topology-legend{gap:7px}.zone-buttons{gap:5px}.zone-buttons strong{font-size:22px}.zone-foot>span{display:none}.zone-foot{justify-content:flex-end}}
+@media(max-width:600px){.campus-summary{align-items:flex-start;flex-direction:column}.topology-zones{gap:8px}.zone-card{padding:10px}.campus-foot{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.zone-card,.zone-buttons button{transition:none}}
+</style>

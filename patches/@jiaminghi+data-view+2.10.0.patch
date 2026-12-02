@@ -1,0 +1,32 @@
+diff --git a/node_modules/@jiaminghi/data-view/lib/components/decoration3/src/main.vue b/node_modules/@jiaminghi/data-view/lib/components/decoration3/src/main.vue
+index 9928231..b608429 100644
+--- a/node_modules/@jiaminghi/data-view/lib/components/decoration3/src/main.vue
++++ b/node_modules/@jiaminghi/data-view/lib/components/decoration3/src/main.vue
+@@ -3,10 +3,9 @@
+     <svg :width="`${svgWH[0]}px`" :height="`${svgWH[1]}px`" :style="`transform:scale(${svgScale[0]},${svgScale[1]});`">
+ 
+       <template
+-        v-for="(point, i) in points"
++        v-for="(point, i) in points" :key="i"
+       >
+         <rect
+-          :key="i"
+           :fill="mergedColor[0]"
+           :x="point[0] - halfPointSideLength"
+           :y="point[1] - halfPointSideLength"
+diff --git a/node_modules/@jiaminghi/data-view/lib/components/decoration6/src/main.vue b/node_modules/@jiaminghi/data-view/lib/components/decoration6/src/main.vue
+index b044326..9ad0278 100644
+--- a/node_modules/@jiaminghi/data-view/lib/components/decoration6/src/main.vue
++++ b/node_modules/@jiaminghi/data-view/lib/components/decoration6/src/main.vue
+@@ -2,10 +2,9 @@
+   <div class="dv-decoration-6" :ref="ref">
+     <svg :width="`${svgWH[0]}px`" :height="`${svgWH[1]}px`" :style="`transform:scale(${svgScale[0]},${svgScale[1]});`">
+       <template
+-        v-for="(point, i) in points"
++        v-for="(point, i) in points"  :key="i"
+       >
+         <rect
+-          :key="i"
+           :fill="mergedColor[Math.random() > 0.5 ? 0 : 1]"
+           :x="point[0] - halfRectWidth"
+           :y="point[1] - heights[i] / 2"

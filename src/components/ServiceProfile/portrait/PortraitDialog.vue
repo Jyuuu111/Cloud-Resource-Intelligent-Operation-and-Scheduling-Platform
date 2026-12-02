@@ -1,0 +1,7 @@
+<template><Teleport to="body"><div class="pp-mask" @click.self="$emit('close')"><section ref="dialog" class="pp-dialog" role="dialog" aria-modal="true" :aria-label="title" tabindex="-1"><header><h2>{{ title }}</h2><button aria-label="关闭画像弹窗" @click="$emit('close')">×</button></header><div class="pp-dialog-body"><slot /></div><footer v-if="$slots.footer"><slot name="footer" /></footer></section></div></Teleport></template>
+<script setup>
+import {ref,onMounted,onBeforeUnmount,nextTick} from 'vue'
+defineProps({title:String});const emit=defineEmits(['close']),dialog=ref(null);let focus=null,overflow=''
+function key(e){if(e.key==='Escape'){e.preventDefault();emit('close')}if(e.key==='Tab'){const nodes=[...dialog.value.querySelectorAll('button,input,select,textarea,[tabindex="0"]')].filter(n=>!n.disabled&&n.getClientRects().length);if(!nodes.length){e.preventDefault();return}const first=nodes[0],last=nodes.at(-1);if(document.activeElement===dialog.value){e.preventDefault();(e.shiftKey?last:first).focus();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}
+onMounted(async()=>{focus=document.activeElement;overflow=document.body.style.overflow;document.body.style.overflow='hidden';document.addEventListener('keydown',key);await nextTick();dialog.value.focus()});onBeforeUnmount(()=>{document.removeEventListener('keydown',key);document.body.style.overflow=overflow;focus?.focus?.({preventScroll:true})})
+</script>

@@ -1,0 +1,132 @@
+/* Keep the portrait layout; give its statistics, charts and detail list one frame system. */
+.pp-page .profile-original {
+  display: grid;
+  grid-template-rows: 220px repeat(2, minmax(280px, 1fr));
+  gap: 14px;
+  width: 100%;
+  height: max(808px, calc(100vh - 150px));
+  min-height: 0;
+  margin-top: 12px;
+}
+
+.row { display: grid; gap: 14px; min-width: 0; min-height: 0; }
+.row-1 { grid-template-columns: 2.5fr 5fr 2.5fr; }
+.row-2, .row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.col, .sub-row { min-width: 0; min-height: 0; box-sizing: border-box; text-align: center; }
+.col-1, .col-3 { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.profile-tech-card,
+.pp-user-list,
+.profile-gauges :deep(.metric-card.gauge-card) {
+  position: relative;
+  border: 1px solid rgba(70, 156, 198, .52);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(13, 39, 65, .96), rgba(10, 24, 46, .96));
+  box-shadow: inset 0 0 24px rgba(24, 132, 192, .055), 0 5px 18px rgba(0, 8, 24, .22);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* The corner strokes sit on the frame, never across a chart or its hit targets. */
+.profile-tech-card::before,
+.pp-user-list::before,
+.profile-gauges :deep(.metric-card.gauge-card)::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .82;
+  background:
+    linear-gradient(#60daf5, #60daf5) left top / 19px 2px,
+    linear-gradient(#60daf5, #60daf5) left top / 2px 19px,
+    linear-gradient(#60daf5, #60daf5) right top / 19px 2px,
+    linear-gradient(#60daf5, #60daf5) right top / 2px 19px,
+    linear-gradient(#328db5, #328db5) left bottom / 19px 2px,
+    linear-gradient(#328db5, #328db5) left bottom / 2px 19px,
+    linear-gradient(#328db5, #328db5) right bottom / 19px 2px,
+    linear-gradient(#328db5, #328db5) right bottom / 2px 19px;
+  background-repeat: no-repeat;
+}
+
+.profile-tech-card::after,
+.pp-user-list::after,
+.profile-gauges :deep(.metric-card.gauge-card)::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 34%;
+  width: 32%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(82, 220, 247, .9), transparent);
+  filter: drop-shadow(0 0 4px #2ab8dc);
+  pointer-events: none;
+}
+
+.profile-tech-card:hover,
+.pp-user-list:focus-within,
+.profile-gauges :deep(.metric-card.gauge-card):hover {
+  border-color: rgba(97, 211, 239, .76);
+  box-shadow: inset 0 0 24px rgba(24, 132, 192, .09), 0 5px 20px rgba(0, 8, 24, .28);
+}
+
+.profile-stat-card { padding: 10px 16px; }
+.profile-stat-card :deep(.user-count-container),
+.profile-stat-card :deep(.rate-item) {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.profile-stat-card :deep(.tech-decoration) { display: none; }
+.profile-stat-card :deep(.count),
+.profile-stat-card :deep(.rate-value) { font-size: 32px; }
+.profile-stat-card :deep(.title),
+.profile-stat-card :deep(.rate-title) { font-size: 13px; }
+.profile-stat-card :deep(.icon-wrapper) { width: 46px; height: 46px; flex-shrink: 0; }
+.profile-stat-card :deep(.user-icon),
+.profile-stat-card :deep(.rate-icon) { font-size: 36px; }
+
+.pp-page .profile-original > .row > .col { padding: 0; }
+.pp-page .profile-original > .row > .profile-chart-card { padding: 18px 14px 12px; }
+.profile-chart-card > :deep(*) { box-sizing: border-box; }
+.profile-chart-card :deep(.chart-title) { top: 0; }
+.profile-gauges :deep(.gauge-dashboard-container) { padding: 0; }
+.profile-gauges :deep(.key-metrics) { gap: 12px; }
+.profile-gauges :deep(.metric-card.gauge-card) { padding: 16px 8px 10px; transform: none; overflow: visible; }
+.profile-gauges :deep(.gauge-title) { margin-bottom: 6px; color: #bbdeef; }
+
+.pp-user-list { margin: 16px 0 0; padding: 18px; }
+.pp-user-list > header { padding-bottom: 12px; border-bottom: 1px solid rgba(70, 156, 198, .28); }
+.pp-user-list :deep(.pp-filters) {
+  padding: 14px;
+  margin-top: 14px;
+  border: 1px solid rgba(70, 156, 198, .28);
+  border-radius: 6px;
+  background: rgba(8, 25, 43, .58);
+}
+.pp-user-list :deep(.pp-table-scroll) { border: 1px solid rgba(70, 156, 198, .32); border-radius: 6px; }
+
+.pp-management-groups { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; align-items: stretch; }
+.pp-user-list .pp-management-group { flex: 1; min-width: 180px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; text-align: left; background: #102d42; border-color: #3f6b8166; }
+.pp-management-group > span:first-child { font-size: 13px; color: #c6dfec; }
+.pp-management-group strong { font: 600 18px/1.2 var(--font-num, sans-serif); color: #8adbe5; }
+.pp-management-group small { font: 11px var(--font-ui, sans-serif); color: #93b4c7; }
+.pp-management-group .pp-group-hint { grid-column: 1/-1; font-size: 11px; color: #8eacbf; }
+.pp-user-list .pp-management-group.active { border-color: #69d7e8; background: #164052; box-shadow: inset 0 0 16px #4ac2da0a; }
+.pp-user-list .pp-management-group.protect strong { color: #e8b59b; }
+.pp-user-list .pp-management-group.adjustable strong { color: #7bddc8; }
+.pp-user-list .pp-management-group.review strong { color: #e9cb86; }
+.pp-user-list .pp-clear-group { align-self: center; font-size: 12px; }
+.pp-group-insight { margin: 0 0 12px; }
+
+@media (max-width: 1300px) {
+  .profile-stat-card { padding: 10px 12px; }
+  .profile-stat-card :deep(.count), .profile-stat-card :deep(.rate-value) { font-size: 30px; }
+  .profile-stat-card :deep(.icon-wrapper) { width: 40px; height: 40px; }
+  .profile-stat-card :deep(.user-icon), .profile-stat-card :deep(.rate-icon) { font-size: 30px; }
+  .pp-page .profile-original > .row > .profile-chart-card { padding: 16px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-tech-card, .pp-user-list, .profile-gauges :deep(.metric-card.gauge-card) { transition: none; }
+}
